@@ -12,6 +12,7 @@ Type narrowing can prevent runtime crashes when multiple or mixed types are poss
 
 ## What does type narrowing solve?
 
+## `type of`
 ```ts
 function printValue(val: string | number) {
   if (typeof val === "string") {
@@ -49,6 +50,21 @@ function makeSound(animal: Dog | Cat) {
 ```
 
 Here, the type is narrowed by checking `instanceof`. If the animal is an instance of the `Dog` class, it will bark; otherwise, it will meow.
+
+`in` operator - checks specific property at runtime 
+ ```ts
+ type Dog = { bark: () => void };
+type Cat = { meow: () => void };
+
+function speak(pet: Dog | Cat) {
+  if ("bark" in pet) {
+    pet.bark(); 
+  } else {
+    pet.meow();
+  }
+}
+ ```
+Here in operator narrowing the type - it checks the key exists or not before using the object.
 
 ## Conclusion
 
